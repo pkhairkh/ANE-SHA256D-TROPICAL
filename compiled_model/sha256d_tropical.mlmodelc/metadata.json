@@ -1,0 +1,244 @@
+[
+  {
+    "metadataOutputVersion" : "3.0",
+    "storagePrecision" : "Mixed (Palettized (1 bits), UInt1)",
+    "outputSchema" : [
+      {
+        "hasShapeFlexibility" : "0",
+        "isOptional" : "0",
+        "dataType" : "Float16",
+        "formattedType" : "MultiArray (Float16 1 × 32 × 1 × 8)",
+        "shortDescription" : "",
+        "shape" : "[1, 32, 1, 8]",
+        "name" : "h2",
+        "type" : "MultiArray"
+      }
+    ],
+    "modelParameters" : [
+
+    ],
+    "specificationVersion" : 10,
+    "functions" : [
+      {
+        "inputSchema" : [
+          {
+            "hasShapeFlexibility" : "0",
+            "isOptional" : "0",
+            "dataType" : "Float16",
+            "formattedType" : "MultiArray (Float16 1 × 32 × 1 × 8)",
+            "shortDescription" : "",
+            "shape" : "[1, 32, 1, 8]",
+            "name" : "midstate",
+            "type" : "MultiArray"
+          },
+          {
+            "hasShapeFlexibility" : "0",
+            "isOptional" : "0",
+            "dataType" : "Float16",
+            "formattedType" : "MultiArray (Float16 1 × 32 × 1 × 16)",
+            "shortDescription" : "",
+            "shape" : "[1, 32, 1, 16]",
+            "name" : "w_init",
+            "type" : "MultiArray"
+          }
+        ],
+        "computePrecision" : "Mixed (Float16, Int32)",
+        "storagePrecision" : "Mixed (Palettized (1 bits), UInt1)",
+        "stateSchema" : [
+          {
+            "dataType" : "Float16",
+            "isOptional" : "0",
+            "formattedType" : "State (Float16 1 × 32 × 1 × 8)",
+            "shortDescription" : "",
+            "shape" : "[1, 32, 1, 8]",
+            "name" : "hash_state",
+            "type" : "State"
+          }
+        ],
+        "outputSchema" : [
+          {
+            "hasShapeFlexibility" : "0",
+            "isOptional" : "0",
+            "dataType" : "Float16",
+            "formattedType" : "MultiArray (Float16 1 × 32 × 1 × 8)",
+            "shortDescription" : "",
+            "shape" : "[1, 32, 1, 8]",
+            "name" : "h2",
+            "type" : "MultiArray"
+          }
+        ],
+        "name" : "sha256d",
+        "mlProgramOperationTypeHistogram" : {
+          "Ios19.sliceByIndex" : 168,
+          "Ios18.writeState" : 1,
+          "Ios19.constexprLutToDense" : 96,
+          "Ios19.mul" : 8209,
+          "Ios19.concat" : 5,
+          "Ios19.sub" : 3521,
+          "Ios18.abs" : 3521,
+          "Ios19.maximum" : 4456,
+          "Ios18.conv" : 8020,
+          "Ios18.readState" : 1
+        }
+      },
+      {
+        "inputSchema" : [
+          {
+            "hasShapeFlexibility" : "0",
+            "isOptional" : "0",
+            "dataType" : "Float16",
+            "formattedType" : "MultiArray (Float16 1 × 32 × 1 × 16)",
+            "shortDescription" : "",
+            "shape" : "[1, 32, 1, 16]",
+            "name" : "w_init",
+            "type" : "MultiArray"
+          }
+        ],
+        "computePrecision" : "Mixed (Float16, Int32)",
+        "storagePrecision" : "Mixed (Palettized (1 bits), UInt1)",
+        "stateSchema" : [
+
+        ],
+        "outputSchema" : [
+          {
+            "hasShapeFlexibility" : "0",
+            "isOptional" : "0",
+            "dataType" : "Float16",
+            "formattedType" : "MultiArray (Float16 1 × 32 × 1 × 64)",
+            "shortDescription" : "",
+            "shape" : "[1, 32, 1, 64]",
+            "name" : "sch_inspect",
+            "type" : "MultiArray"
+          }
+        ],
+        "name" : "message_schedule",
+        "mlProgramOperationTypeHistogram" : {
+          "Ios19.sliceByIndex" : 16,
+          "Ios19.constexprLutToDense" : 11,
+          "Ios19.mul" : 768,
+          "Ios19.concat" : 1,
+          "Ios19.sub" : 480,
+          "Ios18.abs" : 480,
+          "Ios19.maximum" : 432,
+          "Ios18.conv" : 864
+        }
+      },
+      {
+        "inputSchema" : [
+          {
+            "hasShapeFlexibility" : "0",
+            "isOptional" : "0",
+            "dataType" : "Float16",
+            "formattedType" : "MultiArray (Float16 1 × 32 × 1 × 8)",
+            "shortDescription" : "",
+            "shape" : "[1, 32, 1, 8]",
+            "name" : "midstate",
+            "type" : "MultiArray"
+          },
+          {
+            "hasShapeFlexibility" : "0",
+            "isOptional" : "0",
+            "dataType" : "Float16",
+            "formattedType" : "MultiArray (Float16 1 × 32 × 1 × 64)",
+            "shortDescription" : "",
+            "shape" : "[1, 32, 1, 64]",
+            "name" : "w_schedule",
+            "type" : "MultiArray"
+          }
+        ],
+        "computePrecision" : "Mixed (Float16, Int32)",
+        "storagePrecision" : "Mixed (Palettized (1 bits), UInt1)",
+        "stateSchema" : [
+
+        ],
+        "outputSchema" : [
+          {
+            "hasShapeFlexibility" : "0",
+            "isOptional" : "0",
+            "dataType" : "Float16",
+            "formattedType" : "MultiArray (Float16 1 × 32 × 1 × 8)",
+            "shortDescription" : "",
+            "shape" : "[1, 32, 1, 8]",
+            "name" : "add_midstate_inspect",
+            "type" : "MultiArray"
+          }
+        ],
+        "name" : "compress",
+        "mlProgramOperationTypeHistogram" : {
+          "Ios19.sliceByIndex" : 72,
+          "Ios19.constexprLutToDense" : 75,
+          "Ios19.mul" : 3339,
+          "Ios19.concat" : 1,
+          "Ios19.sub" : 1282,
+          "Ios18.abs" : 1282,
+          "Ios19.maximum" : 1797,
+          "Ios18.conv" : 3146
+        }
+      }
+    ],
+    "mlProgramOperationTypeHistogram" : {
+      "Ios19.sliceByIndex" : 168,
+      "Ios18.writeState" : 1,
+      "Ios19.constexprLutToDense" : 96,
+      "Ios19.mul" : 8209,
+      "Ios19.concat" : 5,
+      "Ios19.sub" : 3521,
+      "Ios18.abs" : 3521,
+      "Ios19.maximum" : 4456,
+      "Ios18.conv" : 8020,
+      "Ios18.readState" : 1
+    },
+    "isUpdatable" : "0",
+    "stateSchema" : [
+      {
+        "dataType" : "Float16",
+        "isOptional" : "0",
+        "formattedType" : "State (Float16 1 × 32 × 1 × 8)",
+        "shortDescription" : "",
+        "shape" : "[1, 32, 1, 8]",
+        "name" : "hash_state",
+        "type" : "State"
+      }
+    ],
+    "availability" : {
+      "macOS" : "16.0",
+      "tvOS" : "19.0",
+      "visionOS" : "3.0",
+      "watchOS" : "12.0",
+      "iOS" : "19.0",
+      "macCatalyst" : "19.0"
+    },
+    "computePrecision" : "Mixed (Float16, Int32)",
+    "modelType" : {
+      "name" : "MLModelType_mlProgram"
+    },
+    "inputSchema" : [
+      {
+        "hasShapeFlexibility" : "0",
+        "isOptional" : "0",
+        "dataType" : "Float16",
+        "formattedType" : "MultiArray (Float16 1 × 32 × 1 × 8)",
+        "shortDescription" : "",
+        "shape" : "[1, 32, 1, 8]",
+        "name" : "midstate",
+        "type" : "MultiArray"
+      },
+      {
+        "hasShapeFlexibility" : "0",
+        "isOptional" : "0",
+        "dataType" : "Float16",
+        "formattedType" : "MultiArray (Float16 1 × 32 × 1 × 16)",
+        "shortDescription" : "",
+        "shape" : "[1, 32, 1, 16]",
+        "name" : "w_init",
+        "type" : "MultiArray"
+      }
+    ],
+    "defaultFunctionName" : "sha256d",
+    "generatedClassName" : "sha256d_tropical",
+    "userDefinedMetadata" : {
+
+    },
+    "method" : "predict"
+  }
+]
